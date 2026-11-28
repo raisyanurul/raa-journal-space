@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal website of Raisya Nurul Azkiya.">
+  <title>Raisya — Personal Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --white: #ffffff;
+      --cream: #f8f3ee;
+      --pink: #e8bdc9;
+      --rose: #b9788d;
+      --ink: #44383d;
+      --muted: #81747a;
+      --line: #eee5e4;
+      --soft: #fcf9f7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { font-family: 'DM Sans', sans-serif; color: var(--ink); background: var(--white); line-height: 1.7; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1100px, calc(100% - 48px)); margin: auto; }
+    .topbar { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 76px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .brand { font: 600 27px 'Playfair Display', serif; letter-spacing: -.5px; }
+    .brand span { color: var(--rose); }
+    .navlinks { display: flex; gap: 28px; align-items: center; }
+    .navlinks a { font-size: 13px; color: var(--muted); transition: color .2s; }
+    .navlinks a:hover, .navlinks a.active { color: var(--rose); }
+    .menu-btn { display: none; background: none; border: 1px solid var(--line); border-radius: 8px; padding: 7px 11px; color: var(--ink); }
+    .hero { background: var(--white); }
+    .hero-inner { min-height: 590px; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 70px; padding-top: 62px; padding-bottom: 62px; }
+    .eyebrow { color: var(--rose); text-transform: uppercase; letter-spacing: 2px; font-size: 11px; font-weight: 700; }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 500; line-height: 1.2; }
+    h1 { font-size: clamp(43px,5.3vw,66px); letter-spacing: -1.8px; margin: 17px 0 18px; }
+    h1 em { color: var(--rose); font-style: normal; }
+    .hero-copy { color: var(--muted); max-width: 480px; font-size: 15px; }
+    .hero-actions { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border-radius: 5px; border: 1px solid var(--rose); color: var(--rose); font-size: 13px; transition: .2s; }
+    .btn.primary { background: var(--rose); color: white; }
+    .btn:hover { transform: translateY(-2px); }
+    .hero-image { min-height: 410px; background: var(--cream); display: grid; place-items: center; position: relative; overflow: hidden; }
+    .hero-banner { padding: 0; }
+    .hero-banner img { width: 100%; height: 410px; object-fit: cover; display: block; }
+    .profile-photo { min-height: 330px; overflow: hidden; background: var(--cream); }
+    .profile-photo img { width: 100%; height: 100%; min-height: 330px; object-fit: cover; object-position: center 35%; display: block; }
+    .image-caption { position: absolute; bottom: 22px; left: 24px; color: #806f72; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+    .section { padding: 92px 0; }
+    .section.cream { background: var(--soft); }
+    .section-heading { margin-bottom: 36px; max-width: 620px; }
+    .section-heading h2 { font-size: clamp(31px,4vw,43px); margin-top: 9px; }
+    .section-heading p { color: var(--muted); font-size: 14px; margin-top: 10px; }
+    .about-grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: 64px; align-items: center; }
+    .about-mark { min-height: 330px; background: var(--cream); display: grid; place-items: center; }
+    .about-mark span { font: 500 100px 'Playfair Display',serif; color: var(--rose); }
+    .about-copy { color: var(--muted); font-size: 14px; }
+    .about-copy h2 { color: var(--ink); font-size: 36px; margin: 8px 0 17px; }
+    .about-copy strong { color: var(--ink); font-weight: 600; }
+    .details { display: flex; gap: 24px; flex-wrap: wrap; margin: 25px 0; padding-top: 19px; border-top: 1px solid var(--line); }
+    .detail { font-size: 12px; color: var(--muted); }
+    .detail b { display: block; color: var(--ink); font-size: 13px; font-weight: 600; }
+    .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .card { padding: 26px 24px; background: white; border: 1px solid var(--line); min-height: 205px; transition: .2s; }
+    .card:hover { border-color: var(--pink); transform: translateY(-3px); }
+    .card-number { color: var(--rose); font-size: 11px; letter-spacing: 1px; }
+    .card h3 { font-size: 22px; margin: 19px 0 10px; }
+    .card p { color: var(--muted); font-size: 13px; }
+    .card-link { display: inline-block; margin-top: 18px; color: var(--rose); font-size: 12px; }
+    .quote { padding: 75px 24px; text-align: center; background: var(--cream); }
+    .quote p { max-width: 700px; margin: auto; color: #705b61; font: italic clamp(22px,3vw,31px) 'Playfair Display',serif; }
+    .quote span { display: block; color: var(--rose); margin-top: 15px; font-size: 12px; letter-spacing: 1px; }
+    .contact-panel { border: 1px solid var(--line); background: var(--soft); padding: 48px 28px; text-align: center; }
+    .contact-panel h2 { font-size: 35px; margin: 10px 0; }
+    .contact-panel p { max-width: 510px; margin: 0 auto 22px; color: var(--muted); font-size: 14px; }
+    footer { border-top: 1px solid var(--line); padding: 23px; text-align: center; color: var(--muted); font-size: 11px; }
+    @media(max-width:760px) {
+      .container { width: min(100% - 36px, 560px); }
+      .nav { min-height: 68px; flex-wrap: wrap; padding: 10px 0; }
+      .menu-btn { display: block; }
+      .navlinks { display: none; flex-direction: column; align-items: flex-start; width: 100%; gap: 0; padding: 5px 0 12px; }
+      .navlinks.open { display: flex; }
+      .navlinks a { padding: 9px 0; }
+      .hero-inner { grid-template-columns: 1fr; gap: 34px; padding-top: 58px; padding-bottom: 50px; }
+      .hero-image { min-height: 250px; }
+      .hero-banner img { height: 250px; }
+      .profile-photo, .profile-photo img { min-height: 300px; }
+      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .about-mark { min-height: 240px; }
+      .cards { grid-template-columns: 1fr; }
+      .section { padding: 65px 0; }
+      .details { gap: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav container">
+      <a class="brand" href="#home">Raisya<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Buka menu">Menu</button>
+      <div class="navlinks" id="navLinks">
+        <a class="active" href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#journal">Journal</a><a href="#learning">Learning</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner container">
+        <div>
+          <span class="eyebrow">Personal website · 2026</span>
+          <h1>Hello, I'm<br><em>Raisya Nurul</em><br>Azkiya.</h1>
+          <p class="hero-copy">A student, a lifelong learner, and a dreamer. Welcome to my personal space — a place where I share my journey, projects, ideas, and things I'm learning along the way.</p>
+          <div class="hero-actions"><a class="btn primary" href="#about">Get to know me</a><a class="btn" href="#projects">Explore my work</a></div>
+        </div>
+        <div class="hero-image hero-banner">
+          <img src="assets/banner.jpg" alt="Banner bunga dengan tulisan Bloom where you planted">
+          <div class="image-caption">Bloom where you are planted</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cream" id="about">
+      <div class="container about-grid">
+        <div class="about-mark profile-photo"><img src="assets/profile.jpg" alt="Foto profil Raisya"></div>
+        <div class="about-copy">
+          <span class="eyebrow">A little introduction</span>
+          <h2>About me</h2>
+          <p>I'm <strong>Raisya Nurul Azkiya</strong>, currently a D3 Komputerisasi Akuntansi student. I enjoy learning new things, exploring places, creating small projects, and finding ways to make each day more meaningful — with faith, discipline, and kindness.</p>
+          <div class="details">
+            <div class="detail"><b>Education</b>D3 Komputerisasi Akuntansi</div>
+            <div class="detail"><b>Based in</b>Cimahi, Indonesia</div>
+            <div class="detail"><b>Currently</b>Learning & growing</div>
+          </div>
+          <a class="btn" href="#learning">More about my journey</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">Selected works</span><h2>Projects & Creations</h2><p>A collection of things I've made, practiced, and learned.</p></div>
+        <div class="cards">
+          <article class="card"><span class="card-number">01 / DEVELOPMENT</span><h3>Web Development</h3><p>Small websites and coding exercises as I learn HTML, CSS, and JavaScript.</p><a class="card-link" href="#contact">View project details ↗</a></article>
+          <article class="card"><span class="card-number">02 / CREATIVE</span><h3>Design & Visuals</h3><p>Poster designs, presentation layouts, and creative visual experiments.</p><a class="card-link" href="#contact">View selected work ↗</a></article>
+          <article class="card"><span class="card-number">03 / ACADEMIC</span><h3>Academic Works</h3><p>Selected assignments, presentations, and projects from campus.</p><a class="card-link" href="#contact">Explore work ↗</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cream" id="journal">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">Notes & reflections</span><h2>Journal</h2><p>Thoughts, lessons, and little discoveries worth keeping.</p></div>
+        <div class="cards">
+          <article class="card"><span class="card-number">01 / REFLECTION</span><h3>Starting again</h3><p>Small beginnings still count. Growth doesn't have to be loud.</p></article>
+          <article class="card"><span class="card-number">02 / NOTES</span><h3>Things worth keeping</h3><p>Collecting lessons, meaningful moments, and ideas to remember.</p></article>
+          <article class="card"><span class="card-number">03 / DISCOVERY</span><h3>Little discoveries</h3><p>Interesting things I find while learning, reading, and exploring.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <div class="quote"><p>“Keep taking small steps, keep learning, and keep your heart close to Allah.”</p><span>A REMINDER TO MYSELF</span></div>
+
+    <section class="section" id="learning">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">Always in progress</span><h2>What I'm Learning</h2><p>Skills and subjects I'm exploring one step at a time.</p></div>
+        <div class="cards">
+          <article class="card"><span class="card-number">01</span><h3>Web Development</h3><p>Building a foundation in HTML, CSS, JavaScript, and website publishing.</p></article>
+          <article class="card"><span class="card-number">02</span><h3>Accounting & Technology</h3><p>Understanding accounting concepts and how technology supports business.</p></article>
+          <article class="card"><span class="card-number">03</span><h3>Writing</h3><p>Practicing clear writing, collecting ideas, and sharing what I learn.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cream" id="contact">
+      <div class="container"><div class="contact-panel"><span class="eyebrow">Get in touch</span><h2>Let's connect.</h2><p>This personal space is still growing. My professional links and contact details will be added here.</p><a class="btn primary" href="mailto:hello@example.com">Send me an email</a></div></div>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> Raisya Nurul Azkiya. Made with care.</footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
